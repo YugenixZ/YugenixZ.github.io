@@ -24,6 +24,7 @@ const base = import.meta.env.BASE_URL;
             <img
               src={`${base}images/fulls/Profile.jpg`}
               alt="Portrait of Yugeng Zhou"
+              fetchpriority="high"
               onerror="this.style.display='none'; this.parentElement.classList.add('no-image');"
             />
             <div class="avatar-fallback" aria-hidden="true">YZ</div>
@@ -32,7 +33,7 @@ const base = import.meta.env.BASE_URL;
           <h1>Yugeng Zhou</h1>
 
           <p class="email-contact">yugeng.zhou[at]<wbr />uniroma1[dot]it</p>
-          <p class="email-contact">yugeng.zhou[at]<wbr />iasi[dot]cnr[dot]it</p>
+          <p class="email-contact">yugengzhou[at]<wbr />cnr[dot]it</p>
 
           <div class="sidebar-links">
             <a href="https://github.com/YugenixZ" target="_blank" rel="noopener noreferrer">
@@ -134,14 +135,13 @@ const base = import.meta.env.BASE_URL;
 
 <style>
   :root {
-    --page-bg: linear-gradient(to bottom, #c9dfeb, #f1f7fa 50%, #c9dfeb);
     --sidebar-bg: #dceef6;
     --ink: #24363f;
     --muted: #375569;
     --line: rgb(49 95 112 / 22%);
     --accent: #315f70;
-    --sidebar-width: clamp(17rem, 27vw, 23rem);
-    --content-width: 50rem;
+    --sidebar-width: clamp(19rem, 30vw, 36rem);
+    --top-space: clamp(2.5rem, 6vh, 5rem);
   }
 
   * {
@@ -154,11 +154,11 @@ const base = import.meta.env.BASE_URL;
 
   body {
     margin: 0;
-    background: var(--page-bg) fixed;
+    background: #fff;
     color: var(--ink);
     font-family: "Source Serif 4", "Palatino Linotype", Palatino, "Noto Serif", serif;
     line-height: 1.65;
-    font-size: 16px;
+    font-size: clamp(1.0625rem, 0.9375rem + 0.16vw, 1.125rem);
   }
 
   a {
@@ -174,6 +174,7 @@ const base = import.meta.env.BASE_URL;
 
   .page {
     min-height: 100vh;
+    padding-left: var(--sidebar-width);
   }
 
   .sidebar {
@@ -183,7 +184,7 @@ const base = import.meta.env.BASE_URL;
     bottom: 0;
     width: var(--sidebar-width);
     background-color: var(--sidebar-bg);
-    background-image: linear-gradient(to bottom, #e6f0f5 0%, rgba(230, 240, 245, 0.96) 32%, rgba(230, 240, 245, 0.48) 65%, rgba(230, 240, 245, 0.12)), var(--sidebar-photo);
+    background-image: linear-gradient(to bottom, #e6f0f5, rgb(230 240 245 / 94%) 36%, rgb(230 240 245 / 64%) 65%, rgb(230 240 245 / 12%)), var(--sidebar-photo);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -192,18 +193,16 @@ const base = import.meta.env.BASE_URL;
   }
 
   .sidebar-inner {
-    max-width: 24rem;
-    margin: 0 auto;
-    padding: 52px clamp(22px, 3vw, 42px) 32px;
+    padding: var(--top-space) min(11%, (100% - 16rem) / 2) 32px;
   }
 
   .avatar-shell {
-    width: 136px;
-    height: 136px;
+    width: clamp(9.5rem, 12.5vw, 12rem);
+    aspect-ratio: 1;
     border-radius: 50%;
     overflow: hidden;
     border: 2px solid rgba(255, 255, 255, 0.92);
-    margin-bottom: 20px;
+    margin-bottom: 24px;
     position: relative;
     background: #c4dce8;
   }
@@ -231,8 +230,8 @@ const base = import.meta.env.BASE_URL;
   }
 
   .sidebar h1 {
-    margin: 0 0 6px;
-    font-size: 2rem;
+    margin: 0 0 10px;
+    font-size: 2.125em;
     line-height: 1.25;
     font-weight: 600;
     letter-spacing: 0.01em;
@@ -241,22 +240,21 @@ const base = import.meta.env.BASE_URL;
   .email-contact {
     margin: 0 0 6px;
     color: var(--ink);
-    font-size: 0.9rem;
+    font-size: 0.95em;
     font-weight: 500;
   }
 
   .sidebar-nav {
-    margin-top: 24px;
-    padding-top: 12px;
+    margin-top: 28px;
+    padding-top: 16px;
     border-top: 1px solid #aebfc6;
     display: grid;
-    grid-template-columns: repeat(2, max-content);
-    gap: 4px 16px;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    gap: 8px clamp(16px, 1.6vw, 32px);
   }
 
   .sidebar-nav a {
     text-decoration: none;
-    font-size: 0.95rem;
     color: #233e4a;
   }
 
@@ -267,29 +265,28 @@ const base = import.meta.env.BASE_URL;
   .sidebar-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 14px;
-    font-size: 0.92rem;
+    gap: 8px 18px;
   }
 
   .content {
-    margin-left: var(--sidebar-width);
-    padding: 48px clamp(22px, 4vw, 60px) 32px;
-    max-width: var(--content-width);
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: var(--top-space) clamp(24px, 3vw, 64px) 40px;
   }
 
   .section {
-    margin-bottom: 26px;
+    margin-bottom: 1.65em;
     scroll-margin-top: 20px;
   }
 
   .section + .section {
     border-top: 1px solid var(--line);
-    padding-top: 20px;
+    padding-top: 1.35em;
   }
 
   h2 {
     margin: 0 0 12px;
-    font-size: 1.55rem;
+    font-size: 1.6em;
     line-height: 1.25;
     color: #233844;
     font-weight: 600;
@@ -298,7 +295,8 @@ const base = import.meta.env.BASE_URL;
 
   h3 {
     margin: 0;
-    font-size: 1.1rem;
+    font-size: 1.1em;
+    text-wrap: pretty;
     line-height: 1.4;
     color: #203744;
     font-weight: 600;
@@ -306,6 +304,7 @@ const base = import.meta.env.BASE_URL;
 
   p {
     margin: 0;
+    text-wrap: pretty;
   }
 
   .entry > p {
@@ -322,13 +321,13 @@ const base = import.meta.env.BASE_URL;
 
   .meta {
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 0.92em;
   }
 
   .project-links {
     display: flex;
     gap: 16px;
-    font-size: 0.92rem;
+    font-size: 0.95em;
   }
 
   .footer {
@@ -339,10 +338,14 @@ const base = import.meta.env.BASE_URL;
     padding-top: 16px;
     margin-top: 10px;
     color: var(--muted);
-    font-size: 0.88rem;
+    font-size: 0.88em;
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 880px) {
+    .page {
+      padding-left: 0;
+    }
+
     .sidebar {
       position: static;
       width: 100%;
@@ -356,22 +359,16 @@ const base = import.meta.env.BASE_URL;
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
       column-gap: 16px;
-      max-width: none;
       padding: 24px 22px 18px;
     }
 
     .content {
-      margin-left: 0;
-      max-width: 100%;
       padding: 26px 22px 34px;
-      background: var(--page-bg);
     }
 
     .avatar-shell {
       grid-row: 1 / 5;
-      width: clamp(62px, 17vw, 100px);
-      height: auto;
-      aspect-ratio: 1;
+      width: clamp(68px, 19vw, 112px);
       align-self: start;
       margin: 0;
     }
@@ -388,21 +385,37 @@ const base = import.meta.env.BASE_URL;
     }
 
     .sidebar h1 {
-      font-size: 1.48rem;
+      font-size: 1.625rem;
+      margin-bottom: 4px;
     }
   }
 
   @media (max-width: 520px) {
     body {
-      font-size: 15.5px;
+      font-size: 1rem;
+    }
+
+    .sidebar-inner {
+      padding-inline: 16px;
+      column-gap: 12px;
+    }
+
+    .sidebar-nav {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 4px 16px;
+    }
+
+    .content {
+      padding-inline: 16px;
     }
 
     h2 {
-      font-size: 1.4rem;
+      font-size: 1.5rem;
     }
 
     h3 {
-      font-size: 1rem;
+      font-size: 1.075rem;
     }
 
     .sidebar-links {
