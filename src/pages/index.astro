@@ -1,4 +1,7 @@
 ---
+import '@fontsource-variable/source-serif-4/standard.css';
+import serifFont from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-standard-normal.woff2?url';
+
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -6,14 +9,12 @@ const base = import.meta.env.BASE_URL;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yugeng Zhou | Scientific Computing</title>
+    <title>Yugeng Zhou | Mathematical Optimization</title>
     <meta
       name="description"
-      content="Yugeng Zhou’s research on higher-order binary optimization beyond QUBO, mixed-integer optimization, and solver engineering."
+      content="Yugeng Zhou’s research in mixed-integer programming, solver engineering, agentic MIP solvers, and binary optimization (PUBO and QUBO)."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+    <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
   </head>
 
   <body>
@@ -60,7 +61,12 @@ const base = import.meta.env.BASE_URL;
       <main class="content">
         <section id="about" class="section">
           <h2 id="interests">Research Interests</h2>
-          <p>Mixed-integer programming (MIP) · Solver engineering · Branch-and-bound · Binary optimization (PUBO and QUBO)</p>
+          <ul class="interests">
+            <li>Mixed-integer programming (MIP)</li>
+            <li>Solver engineering</li>
+            <li>Agentic MIP solvers</li>
+            <li>Binary optimization (PUBO and QUBO)</li>
+          </ul>
         </section>
 
         <section id="projects" class="section">
@@ -88,19 +94,19 @@ const base = import.meta.env.BASE_URL;
 
         <section id="experience" class="section">
           <h2>Experience</h2>
-          <article class="entry">
+          <article class="entry record">
             <h3>Doctoral Researcher, CNR-IASI</h3>
-            <p class="meta">Nov 2026–present</p>
+            <span class="dates">Nov 2026–present</span>
             <p><a href="https://almoa.aau.at/?page_id=142">Beyond QUBO</a> project in the Marie Skłodowska-Curie ALMOA Doctoral Network.</p>
           </article>
-          <article class="entry">
+          <article class="entry record">
             <h3>Algorithm Intern, Cardinal Operations</h3>
-            <p class="meta">Mar–Apr 2026</p>
+            <span class="dates">Mar–Apr 2026</span>
             <p>Built Python tools to schedule trains and assign resources, and tested batching strategies on large instances.</p>
           </article>
-          <article class="entry">
+          <article class="entry record">
             <h3>Research Assistant Intern, Zuse Institute Berlin</h3>
-            <p class="meta">Nov 2022–Mar 2023 and Jan–May 2024</p>
+            <span class="dates">Nov 2022–Mar 2023 and Jan–May 2024</span>
             <p>Improved a parallel solver, benchmarked search heuristics, and built models for transportation planning.</p>
           </article>
         </section>
@@ -108,19 +114,22 @@ const base = import.meta.env.BASE_URL;
         <section id="education" class="section">
           <h2>Education</h2>
 
-          <article class="entry compact">
+          <article class="entry record">
             <h3>Sapienza University of Rome</h3>
-            <p class="meta">PhD programme in Automatic Control, Bioengineering and Operations Research, 2026–present</p>
+            <span class="dates">2026–present</span>
+            <p>PhD programme in Automatic Control, Bioengineering and Operations Research</p>
           </article>
 
-          <article class="entry compact">
+          <article class="entry record">
             <h3>Technische Universität Berlin</h3>
-            <p class="meta">M.Sc. Scientific Computing, 2025</p>
+            <span class="dates">2025</span>
+            <p>M.Sc. Scientific Computing</p>
           </article>
 
-          <article class="entry compact">
+          <article class="entry record">
             <h3>Harbin University of Science and Technology</h3>
-            <p class="meta">B.Sc. Information and Computing Science, 2019</p>
+            <span class="dates">2019</span>
+            <p>B.Sc. Information and Computing Science</p>
           </article>
         </section>
 
@@ -135,13 +144,16 @@ const base = import.meta.env.BASE_URL;
 
 <style>
   :root {
-    --sidebar-bg: #dceef6;
-    --ink: #24363f;
-    --muted: #375569;
-    --line: rgb(49 95 112 / 22%);
-    --accent: #315f70;
+    --sidebar-bg: #e7f1f6;
+    --ink: #2a3e49;
+    --heading: #162f3d;
+    --muted: #536978;
+    --line: rgb(43 85 105 / 21%);
+    --accent: #225d72;
     --sidebar-width: clamp(19rem, 30vw, 36rem);
     --top-space: clamp(2.5rem, 6vh, 5rem);
+    --section-gap: clamp(2rem, 3vw, 3rem);
+    --entry-gap: clamp(1.25rem, 1.7vw, 1.625rem);
   }
 
   * {
@@ -156,8 +168,8 @@ const base = import.meta.env.BASE_URL;
     margin: 0;
     background: #fff;
     color: var(--ink);
-    font-family: "Source Serif 4", "Palatino Linotype", Palatino, "Noto Serif", serif;
-    line-height: 1.65;
+    font-family: "Source Serif 4 Variable", "Palatino Linotype", Palatino, "Noto Serif", serif;
+    line-height: 1.6;
     font-size: clamp(1.0625rem, 0.9375rem + 0.16vw, 1.125rem);
   }
 
@@ -165,15 +177,22 @@ const base = import.meta.env.BASE_URL;
     color: var(--accent);
     text-decoration: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 2px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: rgb(34 93 114 / 50%);
   }
 
   a:hover {
-    color: #335f73;
+    color: var(--heading);
+    text-decoration-color: currentColor;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
   }
 
   .page {
-    min-height: 100vh;
+    min-height: 100dvh;
     padding-left: var(--sidebar-width);
   }
 
@@ -183,17 +202,27 @@ const base = import.meta.env.BASE_URL;
     top: 0;
     bottom: 0;
     width: var(--sidebar-width);
+    display: flex;
+    flex-direction: column;
     background-color: var(--sidebar-bg);
-    background-image: linear-gradient(to bottom, #e6f0f5, rgb(230 240 245 / 94%) 36%, rgb(230 240 245 / 64%) 65%, rgb(230 240 245 / 12%)), var(--sidebar-photo);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    border-right: 1px solid #c6dce6;
+    border-right: 1px solid var(--line);
     overflow-y: auto;
   }
 
+  /* Let the photo fill the space below the navigation, even on shorter screens. */
+  .sidebar::after {
+    content: "";
+    flex: 1;
+    margin-top: -5rem;
+    background: var(--sidebar-photo) center 44% / cover no-repeat;
+    mask-image: linear-gradient(transparent, rgb(0 0 0 / 12%) 25%, rgb(0 0 0 / 84%));
+    pointer-events: none;
+  }
+
   .sidebar-inner {
-    padding: var(--top-space) min(11%, (100% - 16rem) / 2) 32px;
+    flex: none;
+    z-index: 1;
+    padding: var(--top-space) min(11%, (100% - 16rem) / 2) 1.25rem;
   }
 
   .avatar-shell {
@@ -202,7 +231,7 @@ const base = import.meta.env.BASE_URL;
     border-radius: 50%;
     overflow: hidden;
     border: 2px solid rgba(255, 255, 255, 0.92);
-    margin-bottom: 24px;
+    margin-bottom: 1.4rem;
     position: relative;
     background: #c4dce8;
   }
@@ -230,67 +259,108 @@ const base = import.meta.env.BASE_URL;
   }
 
   .sidebar h1 {
-    margin: 0 0 10px;
-    font-size: 2.125em;
-    line-height: 1.25;
+    margin: 0 0 0.75rem;
+    font-size: 2.25em;
+    line-height: 1.18;
     font-weight: 600;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.02em;
+    color: var(--heading);
   }
 
   .email-contact {
-    margin: 0 0 6px;
+    margin: 0;
     color: var(--ink);
     font-size: 0.95em;
-    font-weight: 500;
+    font-weight: 450;
+  }
+
+  .email-contact + .email-contact {
+    margin-top: 0.15rem;
   }
 
   .sidebar-nav {
-    margin-top: 28px;
-    padding-top: 16px;
-    border-top: 1px solid #aebfc6;
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, max-content));
-    gap: 8px clamp(16px, 1.6vw, 32px);
+    gap: 0.65rem clamp(1rem, 2.5vw, 3rem);
   }
 
   .sidebar-nav a {
     text-decoration: none;
-    color: #233e4a;
+    color: var(--heading);
+    font-weight: 500;
   }
 
-  .sidebar-nav a:hover {
+  .sidebar-nav a:hover,
+  .sidebar-nav a:focus-visible {
     text-decoration: underline;
+    color: var(--accent);
   }
 
   .sidebar-links {
+    margin-top: 0.85rem;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 18px;
+    gap: 0.5rem 1.25rem;
   }
 
   .content {
+    container-type: inline-size;
     max-width: 80rem;
     margin-inline: auto;
     padding: var(--top-space) clamp(24px, 3vw, 64px) 40px;
   }
 
   .section {
-    margin-bottom: 1.65em;
-    scroll-margin-top: 20px;
-  }
-
-  .section + .section {
-    border-top: 1px solid var(--line);
-    padding-top: 1.35em;
+    margin-bottom: var(--section-gap);
+    scroll-margin-top: 1.75rem;
   }
 
   h2 {
-    margin: 0 0 12px;
-    font-size: 1.6em;
-    line-height: 1.25;
-    color: #233844;
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    margin: 0 0 1.05rem;
+    font-size: 1.65em;
+    line-height: 1.2;
+    color: var(--heading);
     font-weight: 600;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.015em;
+  }
+
+  h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .interests {
+    margin: 0;
+    padding-left: 1.1em;
+    display: grid;
+    row-gap: 0.35em;
+  }
+
+  .interests li::marker {
+    color: var(--accent);
+    font-size: 0.8em;
+  }
+
+  @container (min-width: 39em) {
+    .interests {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 2em;
+    }
+  }
+
+  @container (min-width: 61em) {
+    .interests {
+      grid-template-columns: repeat(4, max-content);
+      justify-content: space-between;
+    }
   }
 
   h3 {
@@ -298,7 +368,7 @@ const base = import.meta.env.BASE_URL;
     font-size: 1.1em;
     text-wrap: pretty;
     line-height: 1.4;
-    color: #203744;
+    color: var(--heading);
     font-weight: 600;
   }
 
@@ -308,37 +378,72 @@ const base = import.meta.env.BASE_URL;
   }
 
   .entry > p {
-    margin-top: 4px;
+    margin-top: 0.3rem;
   }
 
   .entry + .entry {
-    margin-top: 18px;
+    margin-top: var(--entry-gap);
   }
 
-  .compact + .compact {
-    margin-top: 12px;
-  }
-
-  .meta {
+  .dates {
+    display: block;
+    margin-top: 0.25rem;
     color: var(--muted);
-    font-size: 0.92em;
+    font-family: system-ui, sans-serif;
+    font-size: 0.86em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    text-wrap: pretty;
   }
 
-  .project-links {
+  @container (min-width: 43em) {
+    .record {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      column-gap: 1.5rem;
+      align-items: baseline;
+    }
+
+    .record p {
+      grid-column: 1 / -1;
+    }
+
+    .dates {
+      margin: 0;
+    }
+  }
+
+  .entry .project-links {
     display: flex;
-    gap: 16px;
+    margin-top: 0.5rem;
+    gap: 1.25rem;
     font-size: 0.95em;
   }
 
   .footer {
     display: flex;
     flex-wrap: wrap;
+    justify-content: space-between;
     gap: 4px 16px;
     border-top: 1px solid var(--line);
     padding-top: 16px;
-    margin-top: 10px;
     color: var(--muted);
     font-size: 0.88em;
+  }
+
+  @media (min-width: 881px) and (max-height: 680px) {
+    :root {
+      --top-space: 1.75rem;
+    }
+
+    .avatar-shell {
+      width: 9rem;
+      margin-bottom: 1rem;
+    }
+
+    .sidebar::after {
+      margin-top: 0;
+    }
   }
 
   @media (max-width: 880px) {
@@ -351,8 +456,13 @@ const base = import.meta.env.BASE_URL;
       width: 100%;
       border-right: none;
       border-bottom: 1px solid #c6dce6;
-      background-image: linear-gradient(100deg, #e6f0f5 26%, rgba(230, 240, 245, 0.94) 56%, rgba(230, 240, 245, 0.38)), var(--sidebar-photo);
-      background-position: center, right 58%;
+      background-image: linear-gradient(100deg, var(--sidebar-bg) 26%, rgb(231 241 246 / 94%) 56%, rgb(231 241 246 / 48%)), var(--sidebar-photo);
+      background-position: center, right 52%;
+      background-size: cover;
+    }
+
+    .sidebar::after {
+      display: none;
     }
 
     .sidebar-inner {
@@ -377,11 +487,12 @@ const base = import.meta.env.BASE_URL;
       display: flex;
       flex-wrap: wrap;
       grid-column: 1 / -1;
-      margin-top: 12px;
+      margin-top: 1rem;
+      padding-top: 0.875rem;
     }
 
-    .email-contact {
-      margin-bottom: 2px;
+    .sidebar-links {
+      margin-top: 0.375rem;
     }
 
     .sidebar h1 {
@@ -412,10 +523,17 @@ const base = import.meta.env.BASE_URL;
 
     h2 {
       font-size: 1.5rem;
+      margin-bottom: 0.875rem;
+      gap: 0.875rem;
     }
 
     h3 {
       font-size: 1.075rem;
+    }
+
+    h3,
+    .interests li {
+      text-wrap: balance;
     }
 
     .sidebar-links {
